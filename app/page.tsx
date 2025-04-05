@@ -4,7 +4,6 @@ import { prisma } from "@/lib/prisma";
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
