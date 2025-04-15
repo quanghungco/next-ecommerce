@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "./ui/button";
 import { Search, ShoppingCart } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
+import { MobileNav } from "./mobile-nav";
 
 const categories = [
   { id: 1, name: "Electronics", href: "/category/electronics" },
@@ -15,7 +16,7 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between">
         <div>
           <div className="flex items-center gap-6">
-            <Link className="text-2xl font-bold" href="/">
+            <Link className="text-2xl font-bold hidden md:block" href="/">
               Store
             </Link>
             <nav className="hidden md:flex items-center gap-6">
@@ -29,6 +30,7 @@ export function Navbar() {
                 </Link>
               ))}
             </nav>
+            <MobileNav />
           </div>
         </div>
         <div className="flex items-center gap-0">
