@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import Stripe from "stripe";
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -5,6 +6,18 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2025-02-24.acacia",
+  apiVersion: "2025-04-30.basil",
   typescript: true,
 });
+
+export type OrderWithItemsAndProduct = Prisma.OrderGetPayload<{
+  include: {
+    items: {
+      include: {
+        product: true;
+      };
+    };
+  };
+}>;
+
+export async function createCheckoutSession(order: OrderWithItemsAndProduct) {}
