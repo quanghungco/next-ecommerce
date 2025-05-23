@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getProductBySlug } from "@/lib/actions";
-import { formatPrice, sleep } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -69,12 +69,6 @@ export default async function ProductPage({
     },
     { label: product.name, href: `/product/${product.slug}`, active: true },
   ];
-
-  if (Math.random() > 0.5) {
-    throw new Error("Random error occurred!");
-  }
-
-  await sleep(1000);
 
   return (
     <main className="container mx-auto py-4">
