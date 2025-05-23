@@ -70,6 +70,10 @@ export default async function ProductPage({
     { label: product.name, href: `/product/${product.slug}`, active: true },
   ];
 
+  if (Math.random() > 0.5) {
+    throw new Error("Random error occurred!");
+  }
+
   await sleep(1000);
 
   return (
