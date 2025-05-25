@@ -1,9 +1,9 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { prisma } from "@/lib/prisma";
 import { Suspense } from "react";
 import ProductsSkeleton from "../../ProductsSkeleton";
 import { notFound } from "next/navigation";
 import { ProductListServerWrapper } from "@/components/ProductListServerWrapper";
+import { getCategoryBySlugCached } from "@/lib/actions";
 
 type CategoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -16,16 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-
-  const category = await prisma.category.findUnique({
-    where: {
-      slug,
-    },
-    select: {
-      name: true,
-      slug: true,
-    },
-  });
+  const category = await getCategoryBySlugCached(slug);
 
   if (!category) {
     return {};
@@ -46,15 +37,7 @@ export default async function CategoryPage({
   const { slug } = await params;
   const { sort } = await searchParams;
 
-  const category = await prisma.category.findUnique({
-    where: {
-      slug,
-    },
-    select: {
-      name: true,
-      slug: true,
-    },
-  });
+  const category = await getCategoryBySlugCached(slug);
 
   if (!category) {
     notFound();
